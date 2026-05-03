@@ -1,0 +1,140 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 재생/정지 버튼 ===== */
+
+.play-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  will-change: transform;
+  letter-spacing: 0.08em;
+  position: relative;
+  overflow: hidden;
+}
+
+.play-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.play-btn:hover::before { opacity: 1; }
+
+.play-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.play-btn.playing {
+  background: linear-gradient(135deg, #ff2d87, #7c3aed);
+  color: white;
+  box-shadow:
+    0 6px 20px rgba(255, 45, 135, 0.5),
+    0 0 30px rgba(124, 58, 237, 0.3),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.play-btn.paused {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: white;
+  box-shadow:
+    0 6px 20px rgba(16, 185, 129, 0.5),
+    0 0 30px rgba(6, 182, 212, 0.3),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.play-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.play-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-icon {
+  font-size: 1.3rem;
+}
+
+/* ===== 속도 버튼 ===== */
+
+.speed-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.speed-label {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.speed-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.speed-btn {
+  padding: 8px 18px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 30px;
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  letter-spacing: 0.03em;
+}
+
+.speed-btn:hover {
+  border-color: rgba(255,255,255,0.5);
+  color: white;
+  background: rgba(255,255,255,0.12);
+}
+
+.speed-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.speed-btn.active {
+  background: linear-gradient(135deg, rgba(255,45,135,0.4), rgba(124,58,237,0.4));
+  border-color: rgba(255,255,255,0.7);
+  color: white;
+  box-shadow: 0 0 12px rgba(255,45,135,0.3);
+}
+
+/* ===== 반응형 ===== */
+
+@media (max-width: 480px) {
+  .play-btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+
+  .speed-controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

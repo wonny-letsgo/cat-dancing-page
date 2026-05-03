@@ -1,0 +1,346 @@
+/* ===== 고양이 댄싱 애니메이션 ===== */
+
+@keyframes catDance {
+  0%   { transform: translateY(0)    rotate(0deg)   scale(1); }
+  8%   { transform: translateY(-18px) rotate(-10deg) scale(1.06); }
+  16%  { transform: translateY(-30px) rotate(10deg)  scale(1.1); }
+  24%  { transform: translateY(-12px) rotate(-6deg)  scale(1.03); }
+  32%  { transform: translateY(-38px) rotate(12deg)  scale(1.13); }
+  40%  { transform: translateY(-8px)  rotate(-12deg) scale(1.06); }
+  48%  { transform: translateY(-28px) rotate(8deg)   scale(1.09); }
+  56%  { transform: translateY(-42px) rotate(-8deg)  scale(1.15); }
+  64%  { transform: translateY(-14px) rotate(14deg)  scale(1.05); }
+  72%  { transform: translateY(-32px) rotate(-10deg) scale(1.08); }
+  80%  { transform: translateY(-20px) rotate(10deg)  scale(1.06); }
+  90%  { transform: translateY(-10px) rotate(-5deg)  scale(1.02); }
+  100% { transform: translateY(0)    rotate(0deg)   scale(1); }
+}
+
+/* ===== 전체 래퍼 ===== */
+
+.dancing-cat-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== 무대 조명 (더 넓고 강하게) ===== */
+
+.stage-lights {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 100px;
+  pointer-events: none;
+}
+
+.light {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 70px solid transparent;
+  border-right: 70px solid transparent;
+  border-top: 260px solid;
+  opacity: 0;
+  animation: lightBeam 1.8s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.light-left {
+  left: 20px;
+  border-top-color: #ff2d87;
+  transform: rotate(-25deg);
+  animation-delay: 0s;
+}
+
+.light-right {
+  right: 20px;
+  border-top-color: #7c3aed;
+  transform: rotate(25deg);
+  animation-delay: 0.6s;
+}
+
+.light-center {
+  left: 50%;
+  transform: translateX(-50%);
+  border-top-color: #06b6d4;
+  animation-delay: 1.2s;
+}
+
+@keyframes lightBeam {
+  0%   { opacity: 0; }
+  30%  { opacity: 0.35; }
+  60%  { opacity: 0.18; }
+  100% { opacity: 0; }
+}
+
+/* ===== 씬 ===== */
+
+.cat-scene {
+  position: relative;
+  width: 380px;
+  height: 360px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ===== 디스코볼 ===== */
+
+.disco-ball {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #ffffff 0%, #e0e0e0 25%, #a0a0a0 60%, #606060 100%);
+  box-shadow:
+    0 0 12px rgba(255,255,255,0.9),
+    0 0 24px rgba(255,255,255,0.5),
+    0 0 40px rgba(200,150,255,0.4),
+    0 0 60px rgba(100,200,255,0.3);
+  animation: discoBallSpin 2s linear infinite;
+  will-change: transform;
+  overflow: hidden;
+}
+
+/* 격자 반사 효과 */
+.disco-ball::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg,   transparent 0px, transparent 6px, rgba(0,0,0,0.15) 6px, rgba(0,0,0,0.15) 7px),
+    repeating-linear-gradient(90deg,  transparent 0px, transparent 6px, rgba(0,0,0,0.15) 6px, rgba(0,0,0,0.15) 7px);
+  border-radius: 50%;
+}
+
+/* 빛 반사 */
+.disco-ball::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 14px;
+  height: 14px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  filter: blur(3px);
+}
+
+@keyframes discoBallSpin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* ===== 디스코볼 광선들 ===== */
+
+.disco-rays {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+}
+
+.ray {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 80px;
+  border-radius: 2px;
+  transform-origin: top center;
+  opacity: 0;
+  animation: rayFlash 1.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.ray:nth-child(1)  { background: #ff2d87; transform: rotate(0deg);   animation-delay: 0s; }
+.ray:nth-child(2)  { background: #7c3aed; transform: rotate(45deg);  animation-delay: 0.2s; }
+.ray:nth-child(3)  { background: #06b6d4; transform: rotate(90deg);  animation-delay: 0.4s; }
+.ray:nth-child(4)  { background: #f59e0b; transform: rotate(135deg); animation-delay: 0.6s; }
+.ray:nth-child(5)  { background: #10b981; transform: rotate(180deg); animation-delay: 0.8s; }
+.ray:nth-child(6)  { background: #ff2d87; transform: rotate(225deg); animation-delay: 1.0s; }
+.ray:nth-child(7)  { background: #7c3aed; transform: rotate(270deg); animation-delay: 1.2s; }
+.ray:nth-child(8)  { background: #06b6d4; transform: rotate(315deg); animation-delay: 1.4s; }
+
+@keyframes rayFlash {
+  0%   { opacity: 0;    height: 40px; }
+  40%  { opacity: 0.8;  height: 100px; }
+  60%  { opacity: 0.6;  height: 80px; }
+  100% { opacity: 0;    height: 40px; }
+}
+
+/* ===== 파티클 배경 ===== */
+
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: particleFly linear infinite;
+  will-change: transform, opacity;
+}
+
+.particle:nth-child(1)  { width:6px; height:6px; background:#ff2d87; left:10%; animation-duration:3s;   animation-delay:0s; }
+.particle:nth-child(2)  { width:4px; height:4px; background:#7c3aed; left:25%; animation-duration:4s;   animation-delay:0.5s; }
+.particle:nth-child(3)  { width:8px; height:8px; background:#06b6d4; left:40%; animation-duration:2.5s; animation-delay:1s; }
+.particle:nth-child(4)  { width:5px; height:5px; background:#f59e0b; left:55%; animation-duration:3.5s; animation-delay:0.3s; }
+.particle:nth-child(5)  { width:6px; height:6px; background:#10b981; left:70%; animation-duration:2.8s; animation-delay:0.8s; }
+.particle:nth-child(6)  { width:4px; height:4px; background:#ff2d87; left:85%; animation-duration:4.2s; animation-delay:1.5s; }
+.particle:nth-child(7)  { width:7px; height:7px; background:#c084fc; left:15%; animation-duration:3.2s; animation-delay:2s; }
+.particle:nth-child(8)  { width:5px; height:5px; background:#34d399; left:60%; animation-duration:2.6s; animation-delay:0.2s; }
+.particle:nth-child(9)  { width:6px; height:6px; background:#fbbf24; left:30%; animation-duration:3.8s; animation-delay:1.2s; }
+.particle:nth-child(10) { width:4px; height:4px; background:#818cf8; left:75%; animation-duration:3s;   animation-delay:0.7s; }
+
+@keyframes particleFly {
+  0%   { transform: translateY(350px) scale(0); opacity: 0; }
+  10%  { opacity: 1; transform: translateY(300px) scale(1); }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-20px) scale(0.5); opacity: 0; }
+}
+
+/* ===== 고양이 ===== */
+
+.cat-container {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 24px;
+}
+
+.cat-body-wrapper {
+  animation: catBounce var(--dance-duration, 2s) ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes catBounce {
+  0%, 100% { transform: translateY(0) scaleX(1); }
+  45%       { transform: translateY(-22px) scaleX(0.95); }
+  55%       { transform: translateY(-22px) scaleX(0.95); }
+}
+
+.cat-image {
+  width: 190px;
+  height: auto;
+  filter:
+    drop-shadow(0 0 12px rgba(255, 45, 135, 0.6))
+    drop-shadow(0 0 24px rgba(124, 58, 237, 0.4))
+    drop-shadow(0 16px 24px rgba(0,0,0,0.6));
+  animation: catDance 2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ===== 고양이 글로우 링 ===== */
+
+.cat-glow-ring {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,45,135,0.6) 0%, rgba(124,58,237,0.4) 50%, transparent 70%);
+  animation: glowPulse 1s ease-in-out infinite alternate;
+  filter: blur(6px);
+  will-change: opacity, transform;
+}
+
+@keyframes glowPulse {
+  from { opacity: 0.5; transform: translateX(-50%) scaleX(0.8); }
+  to   { opacity: 1;   transform: translateX(-50%) scaleX(1.2); }
+}
+
+/* ===== 무대 바닥 ===== */
+
+.stage-floor {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255,45,135,0.8),
+    rgba(124,58,237,0.8),
+    rgba(6,182,212,0.8),
+    transparent
+  );
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: floorGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes floorGlow {
+  from { opacity: 0.5; filter: blur(2px); }
+  to   { opacity: 1;   filter: blur(4px); }
+}
+
+/* ===== 음표 ===== */
+
+.music-notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  font-size: 2rem;
+  animation: floatNote ease-in-out infinite;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+.note-1 { top: 70px; left: 15px;  color: #ff2d87; animation-duration: 2.2s; animation-delay: 0s; }
+.note-2 { top: 35px; right: 25px; color: #c084fc; animation-duration: 2.8s; animation-delay: 0.7s; }
+.note-3 { top: 110px; left: 8px;  color: #fbbf24; animation-duration: 2.5s; animation-delay: 1.4s; }
+.note-4 { top: 55px; right: 8px;  color: #34d399; animation-duration: 3.0s; animation-delay: 2.1s; }
+
+@keyframes floatNote {
+  0%   { transform: translateY(0) rotate(-10deg) scale(0.8); opacity: 0; }
+  20%  { opacity: 1; transform: translateY(-20px) rotate(5deg) scale(1); }
+  70%  { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(20deg) scale(0.6); opacity: 0; }
+}
+
+/* ===== 일시정지 오버레이 ===== */
+
+.paused-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 24px;
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+}
+
+.paused-overlay span {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  background: rgba(255,45,135,0.5);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 10px 24px;
+  border-radius: 30px;
+}

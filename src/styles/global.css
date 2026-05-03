@@ -1,0 +1,43 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0d0d1a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 0, 128, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(100, 0, 255, 0.2) 0%, transparent 55%),
+    radial-gradient(ellipse at 60% 80%, rgba(0, 200, 255, 0.15) 0%, transparent 55%),
+    radial-gradient(ellipse at 40% 10%, rgba(255, 200, 0, 0.12) 0%, transparent 50%);
+  animation: bgPulse 6s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes bgPulse {
+  0%   { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 1;   transform: scale(1.05); }
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
